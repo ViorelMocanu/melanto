@@ -1,6 +1,6 @@
+import * as astroParser from 'astro-eslint-parser';
 import a11y from 'eslint-plugin-jsx-a11y';
 import astro from 'eslint-plugin-astro';
-import astroParser from 'astro-eslint-parser';
 import jsdoc from 'eslint-plugin-jsdoc';
 import ts from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';

@@ -18,3 +18,7 @@ interface ImportMetaEnv {
 interface ImportMeta {
 	readonly env: ImportMetaEnv;
 }
+
+// '@style' is a tsconfig path to the global SCSS file, imported for its side effect only.
+// TypeScript 6 checks side-effect imports, so the alias needs a module declaration.
+declare module '@style';

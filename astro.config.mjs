@@ -4,6 +4,7 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 import { astroCSPHashGenerator } from './src/utils/csp-hash';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { unified } from '@astrojs/markdown-remark';
 // import partytown from '@astrojs/partytown';
 // import sentry from "@sentry/astro";
 // import sitemap from '@astrojs/sitemap';
@@ -48,10 +49,14 @@ export default defineConfig({
 	},
 	markdown: {
 		syntaxHighlight: 'shiki',
-		remarkRehype: {
-			footnoteLabel: 'Note de subsol',
-			footnoteBackLabel: 'Înapoi la conținut'
-		},
+		// Astro 7 renders Markdown with Sätteri by default; the remark/rehype
+		// pipeline (and its footnote labels) now has to be requested explicitly.
+		processor: unified({
+			remarkRehype: {
+				footnoteLabel: 'Note de subsol',
+				footnoteBackLabel: 'Înapoi la conținut'
+			}
+		}),
 		shikiConfig: {
 			// Choose from Shiki's built-in themes (or add your own)
 			// https://github.com/shikijs/shiki/blob/main/docs/themes.md
