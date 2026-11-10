@@ -1,0 +1,30 @@
+# Build check for pull requests (Renovate automerge waits for this job).
+# Mirrors Vercel's install: pnpm 9 with a frozen lockfile, Node 24.
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        env:
+            HUSKY: '0'
+        steps:
+            - uses: actions/checkout@v7
+            - uses: pnpm/action-setup@v6
+              with:
+                  version: 9
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm typecheck
+            - run: pnpm test:unit
+            - run: pnpm build

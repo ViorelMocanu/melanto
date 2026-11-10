@@ -32,6 +32,11 @@ export default defineConfig({
 	},
 	vite: {
 		logLevel: DEBUG ? 'info' : 'silent',
+		build: {
+			// Never inline scripts or styles: the CSP in vercel.json only allows
+			// files from 'self', so inlined scripts were blocked (mobile menu, video autoplay).
+			assetsInlineLimit: 0
+		},
 		define: {
 			__DATE__: `'${new Date().toISOString()}'`
 		},

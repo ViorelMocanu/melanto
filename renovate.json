@@ -1,0 +1,38 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended"],
+	"timezone": "Europe/Bucharest",
+	"schedule": ["* * * * 6"],
+	"minimumReleaseAge": "3 days",
+	"rangeStrategy": "bump",
+	"assignees": ["ViorelMocanu"],
+	"constraints": {
+		"pnpm": "9.x"
+	},
+	"lockFileMaintenance": {
+		"enabled": true,
+		"automerge": true,
+		"schedule": ["* * * * 6"]
+	},
+	"packageRules": [
+		{
+			"description": "Automerge minor and patch updates of stable (1.0+) packages once the CI build passes",
+			"matchUpdateTypes": ["minor", "patch"],
+			"matchCurrentVersion": "!/^0/",
+			"groupName": "non-major dependencies",
+			"automerge": true
+		},
+		{
+			"description": "Dev tools never reach the live site, so their 0.x minor and patch updates can automerge too",
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "non-major dependencies",
+			"automerge": true
+		},
+		{
+			"description": "Leave engines alone: Vercel installs this project with pnpm 9",
+			"matchDepTypes": ["engines"],
+			"enabled": false
+		}
+	]
+}
