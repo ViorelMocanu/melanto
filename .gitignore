@@ -73,3 +73,6 @@ coverage
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+# Scratch files, logs and screenshots from agent runs
+scratchpad/

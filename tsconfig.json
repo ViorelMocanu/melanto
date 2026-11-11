@@ -49,5 +49,5 @@
 		]
 	},
 	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["node_modules", "**/node_modules/*", "dist", "coverage", "static", "eslint.config.js"]
+	"exclude": ["node_modules", "**/node_modules/*", "dist", "coverage", "scratchpad", "static", "eslint.config.js"]
 }
