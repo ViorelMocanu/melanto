@@ -48,7 +48,7 @@ const ejskey = import.meta.env.EMAILJS_API_KEY;
 		</form>
 
 		{/* The comment inside this external script is ignored by browsers. It is there for 'astro check', which merges every inline script of this file into one module: ts-nocheck only works at the top of that module. Do not put it only in the script below: its text is covered by a CSP hash in vercel.json. */}
-		<script is:inline type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+		<script is:inline type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous">
 			// @ts-nocheck
 		</script>
 		<script is:inline type="text/javascript" define:vars={{ ejskey }}>

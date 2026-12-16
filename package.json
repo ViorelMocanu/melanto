@@ -16,8 +16,9 @@
 	],
 	"engines": {
 		"node": ">=24",
-		"pnpm": ">=9"
+		"pnpm": ">=9 <11"
 	},
+	"packageManager": "pnpm@10.34.10",
 	"keywords": [
 		"astro",
 		"astro3",
@@ -54,10 +55,10 @@
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@astrojs/markdown-remark": "^7.3.6",
-		"@astrojs/vercel": "^11.0.20",
+		"@astrojs/markdown-remark": "^7.3.10",
+		"@astrojs/vercel": "^11.0.22",
 		"@vercel/analytics": "^2.0.1",
-		"astro": "^7.4.7",
+		"astro": "^7.4.14",
 		"astro-simpleanalytics-plugin": "^0.4.0",
 		"astro-webmanifest": "^1.0.0",
 		"node-html-parser": "^9.0.7",
@@ -85,16 +86,20 @@
 	},
 	"pnpm": {
 		"overrides": {
-			"@eslint/config-array>minimatch": "^11.0.1",
-			"@typescript-eslint/typescript-estree>minimatch": "^11.0.1",
+			"@eslint/config-array>minimatch": "^11.0.12",
+			"@mapbox/node-pre-gyp>tar": "-",
+			"@typescript-eslint/typescript-estree>minimatch": "^11.0.12",
 			"@vercel/nft>glob": "^14.0.2",
 			"@vercel/routing-utils>path-to-regexp@6.1.0": "6.3.0",
 			"astro-simpleanalytics-plugin>astro": "$astro",
 			"astro-webmanifest>sharp": "$sharp",
 			"astro-webmanifest>zod": "^4.6.6",
-			"eslint>minimatch": "^11.0.1",
-			"markdownlint-cli>minimatch": "^11.0.1",
-			"micromark-extension-math>katex": "^0.18.2"
+			"eslint>minimatch": "^11.0.12",
+			"markdownlint-cli>minimatch": "^11.0.12",
+			"micromark-extension-math>katex": "^0.18.2",
+			"node-html-parser>css-select": "^7.0.0",
+			"svgo>css-select": "^7.0.0",
+			"svgo>css-what": "^8.1.0"
 		},
 		"onlyBuiltDependencies": [
 			"@parcel/watcher",

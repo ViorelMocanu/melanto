@@ -6,9 +6,6 @@
 	"minimumReleaseAge": "3 days",
 	"rangeStrategy": "bump",
 	"assignees": ["ViorelMocanu"],
-	"constraints": {
-		"pnpm": "9.x"
-	},
 	"lockFileMaintenance": {
 		"enabled": true,
 		"automerge": true,
@@ -30,9 +27,15 @@
 			"automerge": true
 		},
 		{
-			"description": "Leave engines alone: Vercel installs this project with pnpm 9",
+			"description": "Leave engines alone: they keep pnpm 11 out (see the next rule)",
 			"matchDepTypes": ["engines"],
 			"enabled": false
+		},
+		{
+			"description": "Keep the pnpm pin on 10.x until the overrides move to pnpm-workspace.yaml (pnpm 11 ignores them in package.json)",
+			"matchDepTypes": ["packageManager"],
+			"matchPackageNames": ["pnpm"],
+			"allowedVersions": "<11"
 		}
 	]
 }

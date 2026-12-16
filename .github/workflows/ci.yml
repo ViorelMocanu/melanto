@@ -1,5 +1,6 @@
 # Build check for pull requests (Renovate automerge waits for this job).
-# Mirrors Vercel's install: pnpm 9 with a frozen lockfile, Node 24.
+# Same install as Vercel: frozen lockfile, Node 24, pnpm from packageManager in package.json
+# (Vercel follows that pin only with ENABLE_EXPERIMENTAL_COREPACK=1, otherwise it uses pnpm 9).
 name: CI
 
 on:
@@ -18,8 +19,6 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 9
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
