@@ -113,10 +113,12 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION, ogImage = OG_IMAGE, 
 		<ClientRouter />
 	</head>
 	<body class:list={[template]}>
-		<a id="skip" href="#hero" title="Mergi direct la conținutul acestei pagini">Mergi la conținut</a>
+		<a id="skip" href="#continut" title="Mergi direct la conținutul acestei pagini">Mergi la conținut</a>
 		<div class="Framework">
 			<Header breadcrumbArray={breadcrumbArray} activeMenu={activeMenu} />
-			<slot />
+			<div id="continut">
+				<slot />
+			</div>
 			<Footer activeMenu={activeMenu} />
 			<p class="TemporaryMessage">Template: <strong>{template}</strong> built at <em>{buildDate}</em> on ENV = <strong>{ENV}</strong>.</p>
 		</div>
